@@ -3,6 +3,7 @@ node_modules
 .data
 .git
 screenshots
+docs
 public/frames
 public/media-raw
 public/images/celebrations

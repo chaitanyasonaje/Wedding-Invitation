@@ -1,84 +1,111 @@
-# Vikram & Nila — A Tamil wedding in 3D
+# Wedding Invitation: Aarav & Sayali (3D Maharashtrian Showcase)
 
-We built a wedding invitation as a walk through a Tamil temple. The visit begins among sky lanterns, descends toward the gopuram, passes through a pillared hall and courtyard, and ends beside a temple tank after dark. Along the way, guests can trace a kolam, light a brass lamp, explore the celebrations and seal their RSVP.
+An interactive 3D scroll-driven wedding invitation built as a sunlit walk through **Parvati Wada Mandapam, Pune** for **Aarav & Sayali** (Sunday, 21 February 2027). Guests begin among floating *akash diwe* in a clear morning sky, pass beneath the Peshwa *Mahadwar* and mango-leaf *toran*, trace a colored *Sanskar Bharti Rangoli*, walk through the stone *Sabhamandap*, view the *Shree Ganesh Ji* sanctum and silk family *patrikas*, explore celebration cards, serve a traditional *Keleache Paan Pangat*, submit their RSVP, and float *panatis* on the sunken *Pushkarni* water tank.
 
-![Paper lanterns lift through clouds above the invitation title.](screenshots/lantern-opening.png)
+**Live Demo:** https://vikram-nila-wedding-showcase.vercel.app
 
-## How we made it
+![Akash Diwe floating in the morning sky above Aarav & Sayali's invitation title](docs/screenshots/hero-akash-diwe.png)
 
-**We set the route before designing individual scenes.** The opening, gopuram, doorway, hall and courtyard each give the camera somewhere to go. We used columns and a brief light transition to bridge spaces. The day progresses with the guest, from a bright courtyard for the photographs to dusk at the muhurtham lamp and night around the temple tank.
+## Highlights
 
-**We mapped scroll position to camera progress.** A single persistent Three.js canvas renders the world through React Three Fiber. Each section of the Next.js page contributes a range along a shared camera path. Lenis and GSAP coordinate updates, and the renderer uses the same progress to position the camera, blend the lighting, and show or hide scene groups. The path works in both directions and the chapter rail can jump to a measured section.
+- **Single Persistent 3D World:** Built with React Three Fiber (`@react-three/fiber`), `@react-three/drei`, Three.js, and postprocessing (`Bloom`, `Vignette`, `ACES_FILMIC` tone mapping).
+- **Smooth Scroll Camera Rail:** Coordinated with Lenis and GSAP across 15 chapters with forward/backward scrolling, side navigation dots, keyboard access, and chapter pre-warming (`gl.initTexture` + `gl.compileAsync`).
+- **Maharashtrian Cultural Architecture & Art:** Procedural Peshwa *Mahadwar* with 5-bay *Nagarkhana* arcade, *Maratha-Nagara Shikhara* with *Urushringas* and *Bhagwa Dhwaj*, *Deepmal*, *Tulsi Vrindavan*, *Sabhamandap* murals, golden *Makhar* housing *Shree Ganesh Ji*, *Surudar Khamb* colonnades, and brass *Samai* lamps.
+- **Interactive Rituals & Functional APIs:**
+  - Pointer and keyboard tracing for the *Sanskar Bharti Rangoli*
+  - Interactive *Lagna Patrika* leaves and draggable silk family *patrikas*
+  - Swingable *Our Story* photo frames and 5-wick *Shubh Lagna* brass *Samai* lighting
+  - Flippable ritual cards (*Sakharpuda*, *Halad*, *Seemant Poojan*, *Shubh Lagna*, *Pangat & Sohala*) and Google Calendar / `.ics` export
+  - Interactive miniature *Parvati Wada* diorama, multi-course *Keleache Paan Pangat*, hold-to-seal RSVP (`/api/rsvp`), and live *Pushkarni* floating *diya* blessings (`/api/blessings`)
 
-**We gave each ritual a gesture.** Guests can nudge the kolam reveal, brush or tap bells, pull down a family scroll, swing a photograph, light wicks, rotate a venue model and serve the next dish. The scene reacts to the guest’s input. Date and venue details, event cards, gallery controls and RSVP inputs live in the page alongside the canvas, where they can use normal browser focus and form behavior.
+## Chapter Walkthrough
 
-**We worked from material references.** The painted gopuram uses a temple scan with a rebuilt stone base. We combined carved pillar and relief scans with stone textures, warm lights across the granite, and emissive flames. Instancing keeps repeated objects such as lanterns and lamps economical to draw. The event cards use generated editorial ritual imagery, and the couple photographs shown here are placeholders.
-
-**We staged GPU work around the journey.** The lanterns and title load first. Scene groups mount ahead of the camera so shaders and textures can warm up in smaller batches, then release chapter-specific resources after the guest moves on. The renderer adapts pixel density under sustained load and the project uses compressed geometry and GPU-ready textures to help it fit on phones.
-
-**We connected the reply and closing rituals.** The RSVP uses semantic controls aligned to the 3D shrine. Pointer users hold the seal, and keyboard users can activate its button. The server handles replies separately from the blessings feed. A blessing can become a lamp on the tank, and the final chapter lights a wave of small oil lamps along the courtyard.
-
-## Build guides
-
-- [prompts.md](prompts.md) contains copy-ready prompts for each section, sample inputs, and acceptance checks.
-- [pseudocode.md](pseudocode.md) describes the scroll, rendering and interaction logic in language-independent steps.
+| Chapter | Title | Scene & Interaction |
+| --- | --- | --- |
+| 1 | **Akash Diwe** | Floating paper sky lanterns in a bright daytime sky |
+| 2 | **The Mahadwar** | Peshwa gateway, *Deepmals*, compound walls, and flowering trees |
+| 3 | **The Shikhara** | Camera ascent past the tiered spire and *Bhagwa Dhwaj* |
+| 4 | **The Rangoli** | Interactive *Sanskar Bharti Rangoli* and lit center *Panati Diya* |
+| 5 | **Sabhamandap** | Timber-beamed pillared hall with sunbeams and wall murals |
+| 6 | **Lagna Patrika** | Ceremonial wooden lectern with haldi-kumkum invitation leaves |
+| 7 | **The Two Families** | *Shree Ganesh Ji* sanctum framed by draggable silk family *patrikas* |
+| 8 | **Our Story** | Hanging brass photo frames strung along a marigold-mogra garland |
+| 9 | **Shubh Lagna** | 5-wick brass *Samai* lamp unlocking date medallions & countdown |
+| 10 | **The Celebrations** | Courtyard cards for all five Maharashtrian wedding functions |
+| 11 | **The Venue** | Rotatable 3D miniature *Parvati Wada* diorama and directions |
+| 12 | **The Pangat** | Interactive banana-leaf feast (*Keleache Paan*) served dish by dish |
+| 13 | **Your Reply** | Hold-to-seal RSVP form for guest count, events, and meal preference |
+| 14 | **Shower Akshata** | Sunken *Pushkarni* water tank with *akshata* shower & floating *diyas* |
+| 15 | **Deepotsav** | Courtyard finale illuminated by a wave of *panati* lamps |
 
 ## Screenshots
 
-### The Gopuram
+### The Mahadwar
+![Peshwa Mahadwar entrance with Shikhara, Bhagwa Dhwaj, Deepmals, and courtyard trees](docs/screenshots/mahadwar.png)
 
-![The couple’s names above a painted gopuram framed by palms.](screenshots/gopuram.png)
+### The Sanskar Bharti Rangoli
+![Colored Sanskar Bharti Rangoli with lit center diya at the Sabhamandap threshold](docs/screenshots/rangoli.png)
 
-### The Threshold
+### Sabhamandap
+![Pillared hall interior with timber ceiling beams, murals, and golden Makhar shrine](docs/screenshots/sabhamandap.png)
 
-![A white kolam drawn on stone at the temple entrance.](screenshots/threshold.png)
+### Lagna Patrika
+![Wooden lectern displaying the Lagna Patrika invitation leaves inside the hall](docs/screenshots/lagna-patrika.png)
 
-### The Pillar Hall
-
-![Carved columns and slanting light inside the pillared hall.](screenshots/pillar-hall.png)
-
-### The palm-leaf invitation
-
-![A lit palm-leaf invitation at the end of the hall.](screenshots/palm-leaf-invitation.png)
-
-### The family scrolls
-
-![Two maroon family scrolls unfurled beside the hall shrine.](screenshots/family-scrolls.png)
+### The Two Families
+![Shree Ganesh Ji inside the golden Makhar sanctum flanked by silk family patrika rods](docs/screenshots/two-families-ganesh.png)
 
 ### Our Story
+![Brass-framed story photographs suspended beneath a marigold and mogra garland](docs/screenshots/our-story.png)
 
-![Brass-framed wedding photographs hanging across the courtyard.](screenshots/our-story.png)
+### Courtyard Deepmal & Miniature Wada Diorama
+![Courtyard Deepmal tower and interactive miniature Parvati Wada diorama](docs/screenshots/deepmal-venue.png)
 
-### Muhurtham
+### Pushkarni Tank & Shower Akshata
+![Blessing shrine overlooking the sunken sapphire-teal Pushkarni water tank and floating diyas](docs/screenshots/pushkarni-blessings.png)
 
-![A lit kuthuvilakku below five date medallions at dusk.](screenshots/muhurtham.png)
+## Tech Stack
 
-### The Celebrations
+- **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
+- **3D & Motion:** Three.js, React Three Fiber, `@react-three/drei`, `@react-three/postprocessing`, Lenis, GSAP
+- **Styling & Icons:** Tailwind CSS v4, `lucide-react`
+- **APIs & Export:** Next.js Route Handlers (`/api/rsvp`, `/api/blessings` with `/tmp` persistence support on serverless), procedural `.ics` calendar generation, Web Audio chimes (`src/lib/audio.ts`)
 
-![Five photo-led celebration cards in the night courtyard.](screenshots/celebrations.png)
+## Project Structure
 
-### The Venue
+```text
+├── docs/screenshots/          # Verified rendered chapter previews for documentation
+├── public/images/
+│   ├── maharashtrian/         # Ritual and story photography assets
+│   └── temple/                # Shree Ganesh Ji shrine art and Sabhamandap mural
+├── src/
+│   ├── app/
+│   │   ├── api/blessings/     # Blessings counter and floating diya message API
+│   │   ├── api/rsvp/          # RSVP submission API
+│   │   ├── fonts.ts           # Display, caps, and sans font configuration
+│   │   ├── globals.css        # Theme tokens, typography, and light UI styles
+│   │   ├── layout.tsx         # Metadata and root layout
+│   │   └── page.tsx           # Main entry point
+│   ├── components/
+│   │   ├── three/             # World canvas, sky, Mahadwar, props, textures, scenes
+│   │   └── ui/                # Chapter overlays, chrome navigation, interactive panels
+│   ├── data/wedding.ts        # Couple, family scrolls, story, rituals, venue & feast data
+│   └── lib/                   # Chapter timing, scroll math, ritual store, audio, calendar
+└── .vercelignore              # Excludes unused media and docs from Vercel uploads
+```
 
-![A miniature temple diorama beside the venue directions card.](screenshots/venue.png)
+## Local Development
 
-### The Feast
+```bash
+npm install
+npm run dev
+```
 
-![An overhead view of a banana leaf filled with dishes.](screenshots/feast.png)
+Open http://localhost:3000 in your browser.
 
-### Your Reply
+### Production Build
 
-![A lamp-lit RSVP shrine with attendance, guest and meal controls.](screenshots/rsvp.png)
-
-### Shower Your Blessings
-
-![A gold-framed photograph in a shrine above the temple tank.](screenshots/blessings.png)
-
-## Selected visual credits
-
-- The painted tower is adapted from Archéomatique’s Uthirakosamangai temple scan (CC BY-NC 4.0). [Tower scan](https://sketchfab.com/3d-models/uthirakosamangai-temple-india-7370565d936e4bad8682c73c645f2f54)
-- The opening uses Bayboose’s Sky Lantern Pack (CC Attribution) and Greg Zaal’s sky photograph (CC0). [Sky Lantern Pack](https://sketchfab.com/3d-models/sky-lantern-pack-976380999ca54737ae812e503de3f90b) · [Poly Haven sky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)
-- The pillared hall uses a temple pillar scan (CC BY 4.0) and HAREX-STUDIO’s Mahabalipuram wall relief (CC BY-NC 1.0). [Pillar scan](https://zenodo.org/records/10272130) · [Wall relief](https://zenodo.org/records/10312358)
-- The brass wedding lamp uses nitheeshkumaarmv’s Kutthu Vilakku model (CC BY 4.0). [Lamp model](https://sketchfab.com/3d-models/kutthu-vilakku-aa1dd5a06d6f443ba9145e4183b2d7e7)
-- Placeholder wedding photographs are by Sabesh Photography LTD and One Horizon Productions via Unsplash. [Example wedding photograph](https://unsplash.com/photos/TUmjuM2MZd4) · [Sacred fire photograph](https://unsplash.com/photos/lAze38kfdAs)
-
-# Wedding-Invitation
+```bash
+npm run build
+npm run start
+```
